@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Django App{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1> Books </h1>
+    <table border='1'>
+        <thead>
+            <tr>
+                <td>Name</td>
+                <td>Pages</td>
+                <td>View</td>
+                <td>Edit</td>
+                <td>Delete</td>
+            </tr>
+        </thead>
+        <tbody/>
+        {% for book in object_list %}
+        <tr>
+            <td> {{book.name}} </td>
+            <td> {{book.pages}} </td>
+            <td><a href="{% url "book_view" book.id %}">view</a></td>
+            <td><a href="{% url "book_edit" book.id %}">Edit</a></td>
+            <td><a href="{% url "book_delete" book.id %}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+<a href="{% url "book_new" %}">New</a>
+    <footer>
+        <p>&copy; 2025 My Django App</p>
+    </footer>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
